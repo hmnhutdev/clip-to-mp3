@@ -1,0 +1,21 @@
+{
+  "name": "ClipToMp3 Studio",
+  "short_name": "ClipToMp3",
+  "description": "Tách âm thanh chất lượng phòng thu từ Video ngay trên trình duyệt. 100% xử lý tại máy, không upload lên server.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0D0C0B",
+  "background_color": "#0D0C0B",
+  "lang": "vi",
+  "categories": ["utilities", "multimedia", "productivity"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

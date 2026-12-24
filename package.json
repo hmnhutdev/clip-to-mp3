@@ -1,0 +1,40 @@
+{
+  "name": "clip-to-mp3",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "homepage": "https://mp3.davintek.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hmnhutdev/clip-to-mp3.git"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@ffmpeg/ffmpeg": "^0.12.15",
+    "@ffmpeg/util": "^0.12.2",
+    "browser-id3-writer": "^6.4.0",
+    "fflate": "^0.8.4",
+    "lucide-react": "^0.511.0",
+    "next": "^15.5.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "wavesurfer.js": "^8.1.1",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^9",
+    "eslint-config-next": "^15.5.0",
+    "postcss": "^8.5.0",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.0"
+  }
+}

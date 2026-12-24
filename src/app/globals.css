@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-chassis: #F2F2EE;
+  --color-chassis-dark: #E6E6E1;
+  --color-module: #FFFFFF;
+  --color-border: #D6D6D1;
+  --color-border-dark: #BFC0BA;
+  --color-highlight: rgba(255, 255, 255, 0.96);
+  --color-screen: #141413;
+  --color-screen-grid: #242422;
+  --color-primary: #EA580C;
+  --color-primary-hover: #C2410C;
+  --color-primary-active: #9A3412;
+  --color-amber: #FBBF24;
+  --color-text-main: #111113;
+  --color-text-muted: #3F3F46;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background-color: var(--color-chassis);
+    color: var(--color-text-main);
+  }
+
+  body {
+    background-color: var(--color-chassis);
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.35) 0px,
+        rgba(255, 255, 255, 0.35) 1px,
+        transparent 1px,
+        transparent 4px
+      ),
+      linear-gradient(180deg, #F7F7F4 0%, #F2F2EE 58%, #EAEAE5 100%);
+    color: var(--color-text-main);
+    font-family: var(--font-inter), Inter, system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  input[type="range"] {
+    accent-color: var(--color-primary);
+  }
+
+  input[type="checkbox"] {
+    accent-color: var(--color-primary);
+  }
+
+  ::selection {
+    background-color: rgba(234, 88, 12, 0.18);
+    color: #111113;
+  }
+}
+
+@layer components {
+  /* Satin anodized silver rack ear strips */
+  .rack-ear {
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.28) 0px,
+        rgba(255, 255, 255, 0.28) 1px,
+        rgba(0, 0, 0, 0.015) 1px,
+        rgba(0, 0, 0, 0.015) 4px
+      ),
+      linear-gradient(90deg, #E2E2DC 0%, #EFEFEB 48%, #DEDED8 100%);
+  }
+
+  /* Refined crisp studio-white raised hardware panel */
+  .hardware-panel {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFA 100%);
+    border: 1px solid var(--color-border);
+    box-shadow:
+      inset 0 1px 0 var(--color-highlight),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.025),
+      0 1px 2px rgba(0, 0, 0, 0.04),
+      0 6px 18px -10px rgba(17, 17, 19, 0.12);
+  }
+
+  /* Brushed silver metallic nameplate */
+  .hardware-nameplate {
+    background: linear-gradient(180deg, #F6F6F3 0%, #E7E7E2 100%);
+    border: 1px solid #C6C6C0;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.05),
+      0 1px 3px rgba(0, 0, 0, 0.06);
+  }
+
+  /* Clean recessed well / dropzone tray */
+  .hardware-recessed {
+    background: linear-gradient(180deg, #EAEAE5 0%, #F4F4F0 100%);
+    border: 1px solid #CECEC8;
+    box-shadow:
+      inset 0 2px 5px rgba(17, 17, 19, 0.07),
+      inset 0 1px 1px rgba(17, 17, 19, 0.04),
+      0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+
+  /* Deep obsidian oscilloscope / LED display screen */
+  .hardware-screen {
+    background-color: var(--color-screen);
+    background-image:
+      linear-gradient(to right, rgba(46, 46, 42, 0.65) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(46, 46, 42, 0.65) 1px, transparent 1px);
+    background-size: 20px 20px;
+    border: 1px solid #0B0B0A;
+    box-shadow:
+      inset 0 3px 10px rgba(0, 0, 0, 0.6),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+      0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+
+  /* Precision silver-white keycap button */
+  .hardware-btn {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F1F1EC 100%);
+    border: 1px solid #C8C8C2;
+    color: var(--color-text-main);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.05),
+      0 1px 2px rgba(0, 0, 0, 0.06);
+    transition: background 120ms ease, transform 80ms ease, box-shadow 120ms ease, border-color 120ms ease;
+  }
+
+  .hardware-btn:hover:not(:disabled) {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F7F7F3 100%);
+    border-color: #A8A8A1;
+  }
+
+  .hardware-btn:active:not(:disabled) {
+    background: linear-gradient(180deg, #ECECE7 0%, #F4F4F0 100%);
+    transform: translateY(1px);
+    box-shadow:
+      inset 0 1px 2px rgba(0, 0, 0, 0.1),
+      0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  /* Signal orange 3D raised CTA button */
+  .hardware-btn-primary {
+    background: linear-gradient(180deg, #F97316 0%, #EA580C 62%, #D94E07 100%);
+    border: 1px solid #B43D05;
+    color: #FFFFFF;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.16),
+      0 3px 8px -2px rgba(234, 88, 12, 0.35),
+      0 1px 2px rgba(0, 0, 0, 0.14);
+    transition: background 120ms ease, transform 80ms ease, box-shadow 120ms ease;
+  }
+
+  .hardware-btn-primary:hover:not(:disabled) {
+    background: linear-gradient(180deg, #FB822E 0%, #EA580C 72%, #C2410C 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.42),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+      0 4px 12px -2px rgba(234, 88, 12, 0.42),
+      0 1px 2px rgba(0, 0, 0, 0.16);
+  }
+
+  .hardware-btn-primary:active:not(:disabled) {
+    background: linear-gradient(180deg, #C2410C 0%, #EA580C 100%);
+    transform: translateY(1px);
+    box-shadow:
+      inset 0 2px 4px rgba(0, 0, 0, 0.24),
+      0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+
+  /* Orange active LED glow */
+  .led-glow {
+    background: radial-gradient(circle at 35% 32%, #FFC394 0%, #EA580C 52%, #9A3412 100%);
+    box-shadow:
+      0 0 0 2px rgba(234, 88, 12, 0.22),
+      0 0 10px 2px rgba(234, 88, 12, 0.58),
+      inset 0 1px 2px rgba(255, 255, 255, 0.72);
+  }
+
+  /* Satin silver inactive LED bezel */
+  .led-off {
+    background: radial-gradient(circle at 35% 32%, #FFFFFF 0%, #D9D9D3 58%, #A5A59E 100%);
+    box-shadow:
+      inset 0 1px 2px rgba(255, 255, 255, 0.9),
+      0 1px 2px rgba(0, 0, 0, 0.16);
+  }
+
+  /* Dropzone glowing ring on dragover */
+  .dropzone-drag-glow {
+    border-color: #EA580C;
+    box-shadow:
+      inset 0 2px 6px rgba(234, 88, 12, 0.12),
+      0 0 0 2px rgba(234, 88, 12, 0.28),
+      0 0 18px rgba(234, 88, 12, 0.2);
+  }
+}
+
+/* Clean minimal scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(17, 17, 19, 0.06);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #BDBDB6;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9A9A93;
+}
